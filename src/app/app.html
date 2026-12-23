@@ -1,0 +1,84 @@
+<main class="memorial-page">
+  <!-- Full-screen historical photograph collage background -->
+  <div class="collage-layer" aria-hidden="true">
+    @for (photo of photos; track photo.id) {
+      <figure
+        class="collage-item"
+        [class.is-prominent]="photo.tier === 'prominent'"
+        [class.is-supporting]="photo.tier === 'supporting'"
+        [class.is-atmospheric]="photo.tier === 'atmospheric'"
+        [class.is-framed]="photo.layout.framed"
+        [style]="photoStyle(photo)"
+      >
+        <img
+          [src]="photo.src"
+          [alt]="photo.alt"
+          [style]="imageStyle(photo)"
+          decoding="async"
+        />
+      </figure>
+    }
+  </div>
+
+  <!-- Soft cream & beige atmospheric veil keeping photos recognizable -->
+  <div class="cream-overlay" aria-hidden="true"></div>
+
+  <!-- Subtle outer Coptic editorial border frame -->
+  <div class="page-frame" aria-hidden="true">
+    <span class="corner corner-tr"></span>
+    <span class="corner corner-tl"></span>
+    <span class="corner corner-br"></span>
+    <span class="corner corner-bl"></span>
+  </div>
+
+  <!-- Centered editorial Coming Soon content -->
+  <section class="hero-content" aria-labelledby="memorial-title">
+    <div class="cross-ornament" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M32 6L36 14H28L32 6ZM32 58L28 50H36L32 58ZM6 32L14 28V36L6 32ZM58 32L50 36V28L58 32Z"
+          fill="currentColor"
+          opacity="0.88"
+        />
+        <path
+          d="M29.5 14H34.5V29.5H50V34.5H34.5V50H29.5V34.5H14V29.5H29.5V14Z"
+          fill="currentColor"
+        />
+        <circle cx="32" cy="32" r="2.6" fill="#f8f3e9" />
+      </svg>
+    </div>
+
+    <p class="eyebrow">قريباً بإذن الله</p>
+
+    <h1 id="memorial-title" class="memorial-title">
+      <span class="title-prefix">سيرة وحياة</span>
+      <span class="title-name">القمص المتنيح أنطونيوس فايق</span>
+    </h1>
+
+    <div class="gold-divider" aria-hidden="true">
+      <span class="line"></span>
+      <span class="diamond"></span>
+      <span class="line"></span>
+    </div>
+
+    <p class="subtitle">
+      مساحة توثيقية تليق بمسيرته المباركة، تجمع بين أصالة الذكريات المصوّرة
+      وكلماته الروحية وشهادات أبنائه ومحبيه، حفظاً لإرثه الكهنوتي الحيّ في القلوب.
+    </p>
+
+    <div class="sections-strip" aria-label="أقسام الموقع القادمة">
+      @for (section of upcomingSections; track section.title) {
+        <div class="section-pill">
+          <span class="pill-title">{{ section.title }}</span>
+          <span class="pill-sub">{{ section.subtitle }}</span>
+        </div>
+      }
+    </div>
+
+    <footer class="memorial-footer">
+      <span class="blessing">اذكرنا أمام عرش النعمة</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span class="status">الموقع قيد الإعداد</span>
+    </footer>
+  </section>
+</main>
