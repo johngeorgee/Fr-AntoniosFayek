@@ -150,11 +150,49 @@
 }
 
 .subtitle {
-  margin: 0 auto 1.8rem;
+  margin: 0 auto 1.35rem;
   max-width: 52ch;
   font-size: clamp(0.98rem, 1.45vw, 1.1rem);
   line-height: 1.9;
   color: var(--ink-secondary);
+}
+
+.launch-announcement {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0 auto 1.75rem;
+  padding: 0.85rem 1.25rem;
+  max-width: 100%;
+  background: rgba(255, 252, 245, 0.82);
+  border: 1px solid var(--border-gold);
+  border-radius: 5px;
+  box-shadow: 0 6px 20px rgba(92, 69, 34, 0.06);
+}
+
+.calendar-icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--gold-primary);
+}
+
+.announcement-text {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.3vw, 1.02rem);
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+
+.announcement-date {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.12em;
+  color: var(--gold-deep);
+  white-space: nowrap;
+  margin-inline-start: 0.15rem;
 }
 
 .sections-strip {
@@ -224,6 +262,13 @@
 @media (max-width: 520px) {
   .hero-content {
     padding: 1.75rem 1.25rem;
+  }
+
+  .launch-announcement {
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.85rem 1rem;
+    width: 100%;
   }
 
   .collage-item.is-supporting {
